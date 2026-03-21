@@ -1,6 +1,13 @@
-# RoomScout Local
+# Srinagar Garhwal Rooms
 
 A responsive website for finding rental rooms in your local area.
+
+## Suggested Domain Name
+
+Use a valid domain slug without spaces, for example:
+
+- `srinagar-garhwal-rooms.in`
+- `srinagargarhwalrooms.com`
 
 ## Features
 

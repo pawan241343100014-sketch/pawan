@@ -79,7 +79,7 @@ const resetBtn = document.getElementById("resetBtn");
 const savedCountEl = document.getElementById("savedCount");
 const savedToggleBtn = document.getElementById("savedToggle");
 
-const STORAGE_KEY = "roomscout_saved";
+const STORAGE_KEY = "srinagar_garhwal_rooms_saved";
 let showSavedOnly = false;
 
 function getSavedIds() {
@@ -187,7 +187,7 @@ function renderListings(data) {
     });
 
     const contact = node.querySelector(".contact");
-    contact.href = `mailto:owner${listing.id}@roomscout.local?subject=Inquiry about ${encodeURIComponent(listing.title)}`;
+    contact.href = `mailto:owner${listing.id}@sgrrooms.local?subject=Inquiry about ${encodeURIComponent(listing.title)}`;
 
     listingGrid.appendChild(node);
   });
