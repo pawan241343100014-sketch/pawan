@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoomScout Local | Find Rental Rooms Nearby</title>
+    <meta
+      name="description"
+      content="Find rental rooms in your local area with budget filters, amenities, and distance-based sorting."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__glow hero__glow--one"></div>
+      <div class="hero__glow hero__glow--two"></div>
+      <nav class="nav">
+        <h1 class="logo">RoomScout Local</h1>
+        <button id="savedToggle" class="saved-btn" type="button">Saved: <span id="savedCount">0</span></button>
+      </nav>
+
+      <section class="hero__content">
+        <p class="badge">Fast local room search</p>
+        <h2>Find a rental room in your area without the guesswork.</h2>
+        <p class="hero__text">
+          Filter by budget, distance, room type, and must-have amenities. Compare options and save your favorites.
+        </p>
+
+        <form id="filterForm" class="search-card" autocomplete="off">
+          <label>
+            Area / City
+            <input id="locationInput" type="text" placeholder="e.g., Downtown" />
+          </label>
+          <label>
+            Max Budget (USD)
+            <input id="budgetInput" type="number" min="100" step="50" placeholder="e.g., 900" />
+          </label>
+          <label>
+            Room Type
+            <select id="typeInput">
+              <option value="all">All</option>
+              <option value="private">Private Room</option>
+              <option value="shared">Shared Room</option>
+              <option value="studio">Studio</option>
+            </select>
+          </label>
+          <label>
+            Sort By
+            <select id="sortInput">
+              <option value="distance">Nearest First</option>
+              <option value="price">Lowest Price</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Must Have</legend>
+            <label class="check"><input type="checkbox" name="amenity" value="wifi" /> Wi-Fi</label>
+            <label class="check"><input type="checkbox" name="amenity" value="parking" /> Parking</label>
+            <label class="check"><input type="checkbox" name="amenity" value="furnished" /> Furnished</label>
+            <label class="check"><input type="checkbox" name="amenity" value="attached-bath" /> Attached Bath</label>
+          </fieldset>
+          <div class="search-actions">
+            <button type="submit">Apply Filters</button>
+            <button type="button" id="resetBtn" class="ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+    </header>
+
+    <main>
+      <section class="results-wrap">
+        <div class="results-head">
+          <h3>Available Rooms</h3>
+          <p id="resultMeta">Showing all listings</p>
+        </div>
+        <div id="listingGrid" class="listing-grid"></div>
+      </section>
+    </main>
+
+    <template id="listingTemplate">
+      <article class="card">
+        <div class="card__top">
+          <p class="card__area"></p>
+          <button class="save" type="button" aria-label="Save listing">Save</button>
+        </div>
+        <h4 class="card__title"></h4>
+        <p class="card__price"></p>
+        <p class="card__meta"></p>
+        <ul class="amenities"></ul>
+        <div class="card__footer">
+          <span class="distance"></span>
+          <a class="contact" href="#">Contact</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
